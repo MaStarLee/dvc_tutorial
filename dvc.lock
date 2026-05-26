@@ -1,0 +1,46 @@
+schema: '2.0'
+stages:
+  split:
+    cmd: python src/split.py
+    deps:
+    - path: data/diamonds.csv
+      hash: md5
+      md5: d25dba43d0c7286e246a5e05e8e13605
+      size: 2571905
+    - path: src/split.py
+      hash: md5
+      md5: 7489dd809849a45397b71fb5b4f3f59f
+      size: 3042
+    outs:
+    - path: data/test.csv
+      hash: md5
+      md5: faeac25aa654304566a8617ad1f1da12
+      size: 1460019
+    - path: data/train.csv
+      hash: md5
+      md5: eb926f413a128834e1455b4a1aee10f8
+      size: 5841643
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/test.csv
+      hash: md5
+      md5: faeac25aa654304566a8617ad1f1da12
+      size: 1460019
+    - path: data/train.csv
+      hash: md5
+      md5: eb926f413a128834e1455b4a1aee10f8
+      size: 5841643
+    - path: src/train.py
+      hash: md5
+      md5: 847a83d2f1213039a4a10497936a3f23
+      size: 2119
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 41acd56debf25068f0f7ec3f4155ee14
+      size: 36
+    - path: models/model.joblib
+      hash: md5
+      md5: 75fda590861e5c303e8ad2a27986120f
+      size: 1185

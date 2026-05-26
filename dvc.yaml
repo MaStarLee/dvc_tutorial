@@ -1,0 +1,21 @@
+stages: 
+  split: 
+    cmd: python src/split.py 
+    deps: 
+      - data/diamonds.csv 
+      - src/split.py 
+    outs: 
+      - data/train.csv 
+      - data/test.csv 
+ 
+  train: 
+    cmd: python src/train.py 
+    deps: 
+      - data/train.csv 
+      - data/test.csv 
+      - src/train.py 
+    outs: 
+      - models/model.joblib 
+    metrics: 
+      - metrics.json: 
+          cache: false
